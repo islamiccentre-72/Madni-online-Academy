@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Madni Online Academy | مدنی آن لائن اکیڈمی</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --emerald:       #0a6b4b;
+      --emerald-light: #0f8f64;
+      --emerald-dark:  #064d36;
+      --gold:          #c9a84c;
+      --gold-light:    #e2c06e;
+      --gold-pale:     #fdf5e4;
+      --white:         #ffffff;
+      --off-white:     #f7faf9;
+      --text-dark:     #1a2e26;
+      --text-mid:      #3d5a4f;
+      --text-light:    #6b8c7e;
+      --shadow-sm:     0 2px 12px rgba(10,107,75,0.10);
+      --shadow-md:     0 8px 32px rgba(10,107,75,0.15);
+      --shadow-lg:     0 20px 60px rgba(10,107,75,0.20);
+      --radius:        16px;
+      --radius-lg:     28px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── DECORATIVE PATTERN ─── */
+    .geo-bg {
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(10,107,75,0.06) 0%, transparent 50%);
+    }
+
+    /* ─── ARABIC/URDU FONT HELPER ─── */
+    .urdu {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2;
+    }
+
+    /* ══════════════════════════════
+       NAVBAR
+    ══════════════════════════════ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid rgba(201,168,76,0.25);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      box-shadow: 0 2px 20px rgba(10,107,75,0.08);
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 14px rgba(10,107,75,0.3);
+    }
+    .nav-logo-text { display: flex; flex-direction: column; }
+    .nav-logo-text span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700; font-size: 17px;
+      color: var(--emerald-dark);
+      line-height: 1.2;
+    }
+    .nav-logo-text span:last-child {
+      font-family: 'Amiri', serif;
+      font-size: 13px; color: var(--gold);
+      direction: rtl;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 8px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-mid);
+      font-size: 14px; font-weight: 500;
+      padding: 8px 14px; border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .nav-links a:hover {
+      background: rgba(10,107,75,0.08);
+      color: var(--emerald);
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light)) !important;
+      color: var(--emerald-dark) !important;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 14px rgba(201,168,76,0.35) !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,168,76,0.45) !important;
+    }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 8px; border: none; background: none;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--emerald); border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      padding-top: 72px;
+      background: linear-gradient(160deg, #e8f5ef 0%, #f0faf6 40%, #fdf9ef 100%);
+      display: flex; align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative Islamic geometric shapes */
+    .hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: -60px;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(10,107,75,0.09) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; padding: 60px 5%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 6px 16px; border-radius: 100px;
+      font-size: 13px; font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 20px;
+      animation: fadeInUp 0.6s ease both;
+    }
+    .hero-badge::before { content: '✦'; font-size: 10px; }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 900;
+      color: var(--emerald-dark);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      animation: fadeInUp 0.7s 0.1s ease both;
+    }
+    .hero-title span { color: var(--gold); }
+
+    .hero-title-urdu {
+      font-family: 'Amiri', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      color: var(--emerald);
+      direction: rtl;
+      margin-bottom: 20px;
+      animation: fadeInUp 0.7s 0.2s ease both;
+    }
+
+    .hero-desc {
+      font-size: 15px; color: var(--text-mid);
+      line-height: 1.8; margin-bottom: 10px;
+      animation: fadeInUp 0.7s 0.3s ease both;
+    }
+    .hero-desc-urdu {
+      font-family: 'Amiri', serif;
+      font-size: 17px; color: var(--text-mid);
+      direction: rtl; margin-bottom: 32px;
+      animation: fadeInUp 0.7s 0.35s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      animation: fadeInUp 0.7s 0.45s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+      color: var(--white);
+      padding: 14px 28px; border-radius: 12px;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(10,107,75,0.35);
+      transition: all 0.3s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(10,107,75,0.45);
+    }
+
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent;
+      color: var(--emerald);
+      padding: 14px 28px; border-radius: 12px;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none;
+      border: 2px solid var(--emerald);
+      transition: all 0.3s;
+    }
+    .btn-secondary:hover {
+      background: var(--emerald);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* Hero image area */
+    .hero-image-wrap {
+      position: relative;
+      animation: fadeInRight 0.9s 0.2s ease both;
+    }
+    .hero-image-frame {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      border-radius: 28px 28px 60px 28px;
+      padding: 6px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .hero-image-frame::before {
+      content: '';
+      position: absolute; inset: -12px;
+      border: 2px dashed rgba(201,168,76,0.35);
+      border-radius: 34px 34px 66px 34px;
+      pointer-events: none;
+    }
+    .hero-img {
+      width: 100%; border-radius: 24px 24px 56px 24px;
+      display: block;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+    }
+
+    /* Fallback illustrated placeholder since we can't fetch external images */
+    .hero-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 24px 24px 56px 24px;
+      background: linear-gradient(135deg, #0a6b4b 0%, #0f8f64 50%, #1ab87e 100%);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px; padding: 32px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .hero-img-placeholder::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: rgba(201,168,76,0.2);
+      border-radius: 50%;
+    }
+    .hero-img-placeholder .child-icon { font-size: 72px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2)); }
+    .hero-img-placeholder p {
+      font-family: 'Playfair Display', serif;
+      color: rgba(255,255,255,0.9); font-size: 18px; font-weight: 700;
+    }
+    .hero-img-placeholder small {
+      font-family: 'Amiri', serif;
+      color: rgba(255,255,255,0.75); font-size: 16px; direction: rtl;
+    }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin-top: 28px;
+    }
+    .stat-card {
+      background: var(--white);
+      border-radius: 14px; padding: 16px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(201,168,76,0.2);
+      transition: transform 0.3s;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 900; color: var(--emerald);
+    }
+    .stat-label { font-size: 11px; color: var(--text-light); font-weight: 500; margin-top: 2px; }
+    .stat-urdu { font-family: 'Amiri', serif; font-size: 12px; color: var(--gold); direction: rtl; }
+
+    /* ══════════════════════════════
+       SECTION STYLES
+    ══════════════════════════════ */
+    section { padding: 90px 5%; }
+
+    .section-header {
+      text-align: center; margin-bottom: 60px;
+    }
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(10,107,75,0.08);
+      border: 1px solid rgba(10,107,75,0.2);
+      padding: 5px 14px; border-radius: 100px;
+      font-size: 12px; font-weight: 600;
+      color: var(--emerald); text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900; color: var(--emerald-dark);
+      margin-bottom: 8px;
+    }
+    .section-title-urdu {
+      font-family: 'Amiri', serif;
+      font-size: clamp(20px, 2.5vw, 28px);
+      color: var(--emerald); direction: rtl;
+      margin-bottom: 16px;
+    }
+    .section-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px; margin: 16px auto;
+    }
+    .section-sub {
+      font-size: 15px; color: var(--text-light);
+      max-width: 580px; margin: 0 auto; line-height: 1.8;
+    }
+
+    /* ══════════════════════════════
+       COURSES SECTION
+    ══════════════════════════════ */
+    .courses { background: var(--off-white); }
+
+    .courses-grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: all 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(201,168,76,0.4);
+    }
+
+    .course-card-top {
+      height: 190px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 72px;
+      position: relative; overflow: hidden;
+    }
+    .course-card-top::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.08));
+    }
+    .card-nazra   { background: linear-gradient(135deg, #e8f5ef, #c5e8d9); }
+    .card-hifz    { background: linear-gradient(135deg, #fdf9ef, #f5e6b8); }
+    .card-namaz   { background: linear-gradient(135deg, #edf0ff, #c8d2f5); }
+
+    .course-num {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--white);
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--emerald);
+      box-shadow: var(--shadow-sm);
+      z-index: 1;
+    }
+
+    .course-body { padding: 26px; }
+    .course-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 700;
+      color: var(--emerald-dark); margin-bottom: 4px;
+    }
+    .course-title-urdu {
+      font-family: 'Amiri', serif;
+      font-size: 18px; color: var(--gold);
+      direction: rtl; margin-bottom: 14px;
+    }
+    .course-desc {
+      font-size: 14px; color: var(--text-mid);
+      line-height: 1.75; margin-bottom: 10px;
+    }
+    .course-desc-urdu {
+      font-family: 'Amiri', serif;
+      font-size: 15px; color: var(--text-light);
+      direction: rtl; line-height: 2;
+      margin-bottom: 20px;
+    }
+    .course-features {
+      list-style: none; margin-bottom: 22px;
+    }
+    .course-features li {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-mid);
+      padding: 5px 0; border-bottom: 1px solid rgba(10,107,75,0.06);
+    }
+    .course-features li::before {
+      content: '✓';
+      background: rgba(10,107,75,0.12);
+      color: var(--emerald);
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+    }
+    .course-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+      color: var(--white);
+      border: none; border-radius: 12px;
+      font-weight: 600; font-size: 14px;
+      cursor: pointer; text-decoration: none;
+      transition: all 0.3s;
+    }
+    .course-cta:hover {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      box-shadow: 0 6px 18px rgba(10,107,75,0.3);
+    }
+
+    /* ══════════════════════════════
+       WHY US
+    ══════════════════════════════ */
+    .why-us { background: var(--white); }
+    .why-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      background: linear-gradient(135deg, var(--off-white), var(--white));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex; gap: 20px; align-items: flex-start;
+      transition: all 0.3s;
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gold);
+    }
+    .why-icon {
+      width: 52px; height: 52px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-light));
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 6px 16px rgba(10,107,75,0.25);
+    }
+    .why-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; color: var(--emerald-dark);
+      margin-bottom: 4px;
+    }
+    .why-content p { font-size: 13px; color: var(--text-light); line-height: 1.7; }
+    .why-content small {
+      font-family: 'Amiri', serif;
+      font-size: 14px; color: var(--gold); direction: rtl;
+      display: block; margin-top: 6px;
+    }
+
+    /* ══════════════════════════════
+       TESTIMONIALS
+    ══════════════════════════════ */
+    .testimonials {
+      background: linear-gradient(160deg, var(--emerald-dark) 0%, #0a5940 100%);
+      position: relative; overflow: hidden;
+    }
+    .testimonials::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .testimonials .section-badge {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.2);
+      color: var(--gold-light);
+    }
+    .testimonials .section-title { color: var(--white); }
+    .testimonials .section-title-urdu { color: var(--gold-light); }
+    .testimonials .section-sub { color: rgba(255,255,255,0.6); }
+
+    .testi-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s;
+    }
+    .testi-card:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-4px);
+    }
+    .testi-stars { color: var(--gold); font-size: 16px; margin-bottom: 14px; }
+    .testi-text {
+      font-size: 14px; color: rgba(255,255,255,0.8);
+      line-height: 1.8; margin-bottom: 8px; font-style: italic;
+    }
+    .testi-urdu {
+      font-family: 'Amiri', serif;
+      font-size: 15px; color: rgba(255,255,255,0.6);
+      direction: rtl; line-height: 2; margin-bottom: 20px;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .testi-name { font-weight: 600; color: var(--white); font-size: 14px; }
+    .testi-loc { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+    /* ══════════════════════════════
+       CONTACT / CTA SECTION
+    ══════════════════════════════ */
+    .contact-section {
+      background: var(--gold-pale);
+      text-align: center;
+    }
+    .contact-inner { max-width: 700px; margin: 0 auto; }
+    .contact-section .section-title { color: var(--emerald-dark); }
+    .contact-section .section-title-urdu { color: var(--emerald); }
+    .contact-desc { font-size: 15px; color: var(--text-mid); line-height: 1.8; margin-bottom: 8px; }
+    .contact-desc-urdu {
+      font-family: 'Amiri', serif;
+      font-size: 17px; color: var(--text-light);
+      direction: rtl; margin-bottom: 36px;
+    }
+    .contact-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-whatsapp {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: var(--white);
+      padding: 16px 32px; border-radius: 14px;
+      font-weight: 700; font-size: 16px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+    }
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(37,211,102,0.5);
+    }
+    .btn-whatsapp .wa-icon { font-size: 22px; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      background: var(--emerald-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 50px 5% 30px;
+    }
+    .footer-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-brand p { font-size: 14px; line-height: 1.8; margin-top: 16px; }
+    .footer-brand .nav-logo { margin-bottom: 4px; }
+    .footer-brand .nav-logo-text span:first-child { color: var(--white); }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light); font-size: 16px; margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      padding: 5px 0;
+      font-size: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.65);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-col .urdu-list li { direction: rtl; font-family: 'Amiri', serif; font-size: 15px; }
+
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+      font-size: 13px;
+    }
+    .footer-bottom span { color: var(--gold-light); }
+
+    /* ══════════════════════════════
+       FLOATING WHATSAPP BUTTON
+    ══════════════════════════════ */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+    }
+    .wa-tooltip {
+      background: var(--white);
+      color: var(--emerald-dark);
+      font-size: 13px; font-weight: 600;
+      padding: 8px 14px; border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+      opacity: 0; transform: translateX(10px);
+      transition: all 0.3s; pointer-events: none;
+    }
+    .wa-float:hover .wa-tooltip { opacity: 1; transform: translateX(0); }
+    .wa-btn {
+      width: 60px; height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; text-decoration: none;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.5);
+      animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform 0.3s;
+    }
+    .wa-btn:hover { transform: scale(1.12); }
+
+    @keyframes waPulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+      50%       { box-shadow: 0 6px 40px rgba(37,211,102,0.75), 0 0 0 10px rgba(37,211,102,0.1); }
+    }
+
+    /* ══════════════════════════════
+       ANIMATIONS
+    ══════════════════════════════ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Scroll animation class */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ══════════════════════════════
+       MOBILE NAV DRAWER
+    ══════════════════════════════ */
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 72px; left: 0; right: 0;
+      background: var(--white);
+      padding: 20px 5%;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      z-index: 999;
+      flex-direction: column; gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 12px 16px;
+      text-decoration: none; color: var(--text-mid);
+      font-weight: 500; border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .mobile-menu a:hover { background: rgba(10,107,75,0.08); color: var(--emerald); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-title-urdu, .hero-desc-urdu, .contact-desc-urdu { text-align: center; }
+      .hero-actions { justify-content: center; }
+      .hero-image-wrap { max-width: 480px; margin: 0 auto; }
+      .courses-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .why-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .testi-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 60px 5%; }
+      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .stat-num { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ NAVBAR ══════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">📖</div>
+    <div class="nav-logo-text">
+      <span>Madni Online Academy</span>
+      <span>مدنی آن لائن اکیڈمی</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">📲 WhatsApp</a></li>
+  </ul>
+
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#courses" onclick="closeMenu()">📚 Courses</a>
+  <a href="#why" onclick="closeMenu()">⭐ Why Us</a>
+  <a href="#testimonials" onclick="closeMenu()">💬 Reviews</a>
+  <a href="#contact" onclick="closeMenu()">📲 Contact on WhatsApp</a>
+</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+
+    <div class="hero-content">
+      <div class="hero-badge">🌙 Online Quran Academy Since 2018</div>
+
+      <h1 class="hero-title">
+        Learn Quran<br/>
+        from <span>Home</span>,<br/>
+        Anytime.
+      </h1>
+      <p class="hero-title-urdu">قرآن پاک گھر بیٹھے سیکھیں</p>
+
+      <p class="hero-desc">
+        Expert male &amp; female teachers for children &amp; adults.<br/>
+        One-on-one live classes in a comfortable, safe environment.
+      </p>
+      <p class="hero-desc-urdu urdu">
+        بچوں اور بڑوں کے لیے ماہر اساتذہ — آن لائن لائیو کلاسز
+      </p>
+
+      <div class="hero-actions">
+        <a href="#courses" class="btn-primary">📚 View Courses</a>
+        <a href="#contact" class="btn-secondary">📲 Free Trial Class</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrap">
+      <div class="hero-image-frame">
+        <div class="hero-img-placeholder">
+          <div class="child-icon">👦🏻💻</div>
+          <p>Happy Child Learning Quran Online</p>
+          <small>بچہ آن لائن قرآن سیکھ رہا ہے</small>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Students</div>
+          <div class="stat-urdu">طلباء</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Years Exp.</div>
+          <div class="stat-urdu">سال تجربہ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Rating</div>
+          <div class="stat-urdu">ریٹنگ</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ COURSES ══════════ -->
+<section class="courses" id="courses">
+  <div class="section-header">
+    <div class="section-badge">Our Programs</div>
+    <h2 class="section-title">Our Courses</h2>
+    <p class="section-title-urdu urdu">ہمارے کورسز</p>
+    <div class="section-divider"></div>
+    <p class="section-sub">Comprehensive Quranic education tailored to every age and level</p>
+  </div>
+
+  <div class="courses-grid">
+
+    <!-- Card 1: Nazra -->
+    <div class="course-card reveal">
+      <div class="course-card-top card-nazra">
+        📖
+        <span class="course-num">1</span>
+      </div>
+      <div class="course-body">
+        <h3 class="course-title">Nazra Quran</h3>
+        <p class="course-title-urdu urdu">ناظرہ قرآن</p>
+        <p class="course-desc">
+          Learn to read the Quran with correct pronunciation and Tajweed rules. Perfect for beginners and children starting their Quranic journey.
+        </p>
+        <p class="course-desc-urdu urdu">
+          قرآن پاک کو صحیح تلفظ اور تجوید کے ساتھ پڑھنا سیکھیں۔ بچوں اور نئے سیکھنے والوں کے لیے۔
+        </p>
+        <ul class="course-features">
+          <li>Correct Makhraj &amp; Tajweed Rules</li>
+          <li>For Ages 4 and Above</li>
+          <li>One-on-One Live Sessions</li>
+          <li>Male &amp; Female Teachers Available</li>
+        </ul>
+        <a href="#contact" class="course-cta">📲 Enroll Now — ابھی داخلہ لیں</a>
+      </div>
+    </div>
+
+    <!-- Card 2: Hifz -->
+    <div class="course-card reveal">
+      <div class="course-card-top card-hifz">
+        🏆
+        <span class="course-num">2</span>
+      </div>
+      <div class="course-body">
+        <h3 class="course-title">Hifz Quran</h3>
+        <p class="course-title-urdu urdu">حفظ قرآن</p>
+        <p class="course-desc">
+          Memorize the Holy Quran under the guidance of experienced Hafiz teachers. Structured, paced lessons with daily revision and tracking.
+        </p>
+        <p class="course-desc-urdu urdu">
+          تجربہ کار حافظ اساتذہ کی نگرانی میں قرآن مجید حفظ کریں۔ روزانہ سبق اور تکرار کے ساتھ۔
+        </p>
+        <ul class="course-features">
+          <li>Experienced Hafiz Instructors</li>
+          <li>Daily Sabaq &amp; Sabqi Schedule</li>
+          <li>Progress Tracking Reports</li>
+          <li>Flexible Timing for Families</li>
+        </ul>
+        <a href="#contact" class="course-cta">📲 Enroll Now — ابھی داخلہ لیں</a>
+      </div>
+    </div>
+
+    <!-- Card 3: Namaz -->
+    <div class="course-card reveal">
+      <div class="course-card-top card-namaz">
+        🤲
+        <span class="course-num">3</span>
+      </div>
+      <div class="course-body">
+        <h3 class="course-title">Namaz ke Mukammal Masail</h3>
+        <p class="course-title-urdu urdu">نماز کے مکمل مسائل</p>
+        <p class="course-desc">
+          Learn everything about Salah — from Wudu to complete Namaz with Sunnah method, duas, and important Islamic rulings.
+        </p>
+        <p class="course-desc-urdu urdu">
+          وضو سے لے کر مکمل نماز — سنت طریقے سے دعائیں اور اہم مسائل سیکھیں۔
+        </p>
+        <ul class="course-features">
+          <li>Wudu, Ghusl &amp; Taharah</li>
+          <li>All Farz &amp; Sunnah Prayers</li>
+          <li>Namaz ki Duas with Translation</li>
+          <li>Hanafi Fiqh Guidelines</li>
+        </ul>
+        <a href="#contact" class="course-cta">📲 Enroll Now — ابھی داخلہ لیں</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ WHY US ══════════ -->
+<section class="why-us" id="why">
+  <div class="section-header">
+    <div class="section-badge">Why Choose Us</div>
+    <h2 class="section-title">Why Madni Academy?</h2>
+    <p class="section-title-urdu urdu">مدنی اکیڈمی کیوں؟</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">👩‍🏫</div>
+      <div class="why-content">
+        <h3>Qualified Teachers</h3>
+        <p>All our teachers hold Sanad in Tajweed &amp; are certified Islamic educators with years of online teaching experience.</p>
+        <small>تمام اساتذہ مستند اور تجربہ کار ہیں</small>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🔒</div>
+      <div class="why-content">
+        <h3>Safe &amp; Trusted Environment</h3>
+        <p>Separate male &amp; female teachers for children. Parents can monitor all sessions for complete peace of mind.</p>
+        <small>بچوں کے لیے محفوظ ماحول — والدین نگرانی کر سکتے ہیں</small>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌍</div>
+      <div class="why-content">
+        <h3>Learn from Anywhere</h3>
+        <p>Students from UK, USA, Canada, Australia and all over the world are enrolled. All you need is a phone or laptop.</p>
+        <small>دنیا کہیں سے بھی پڑھیں — صرف موبائل یا لیپ ٹاپ درکار</small>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🕐</div>
+      <div class="why-content">
+        <h3>Flexible Timings</h3>
+        <p>Classes available morning, afternoon, and evening — 7 days a week. We adjust to your schedule, not the other way.</p>
+        <small>صبح، دوپہر یا شام — آپ کی مرضی کے مطابق وقت</small>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🎁</div>
+      <div class="why-content">
+        <h3>Free Trial Class</h3>
+        <p>Start with a 100% free trial class, no commitment needed. See for yourself before you enroll.</p>
+        <small>پہلی کلاس بالکل مفت — کوئی ذمہ داری نہیں</small>
+      </div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💰</div>
+      <div class="why-content">
+        <h3>Affordable Fees</h3>
+        <p>High-quality Islamic education at the most reasonable monthly fees. Sibling discounts available.</p>
+        <small>معقول فیس — بہن بھائیوں کے لیے خصوصی رعایت</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ TESTIMONIALS ══════════ -->
+<section class="testimonials" id="testimonials">
+  <div class="section-header">
+    <div class="section-badge">Student Reviews</div>
+    <h2 class="section-title">What Parents Say</h2>
+    <p class="section-title-urdu urdu">والدین کیا کہتے ہیں</p>
+    <div class="section-divider"></div>
+    <p class="section-sub">Real experiences from families around the world</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"My daughter started Nazra from scratch and within 6 months she's reading fluently. The teacher is so patient and caring."</p>
+      <p class="testi-urdu urdu">میری بیٹی نے صفر سے شروع کیا اور ۶ ماہ میں روانی سے پڑھنے لگی۔ استاذہ بہت صبر والی ہیں۔</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Sister Fatima</div>
+          <div class="testi-loc">📍 London, UK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Alhamdulillah my son has memorized 5 juz in just one year. The Hifz program is very structured and disciplined."</p>
+      <p class="testi-urdu urdu">الحمدللہ میرے بیٹے نے ایک سال میں ۵ پارے یاد کر لیے۔ حفظ پروگرام بہت منظم ہے۔</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">Brother Usman</div>
+          <div class="testi-loc">📍 Toronto, Canada</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I'm an adult who never properly learned how to pray. This Namaz Masail course changed everything for me. Highly recommend!"</p>
+      <p class="testi-urdu urdu">میں نے بڑی عمر میں نماز سیکھی۔ یہ کورس واقعی بدل دینے والا ہے۔ سب کو سفارش کرتا ہوں۔</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨‍💼</div>
+        <div>
+          <div class="testi-name">Bhai Imran</div>
+          <div class="testi-loc">📍 Sydney, Australia</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-header">
+      <div class="section-badge">Get Started Today</div>
+      <h2 class="section-title">Start Your Free Trial</h2>
+      <p class="section-title-urdu urdu">آج ہی مفت ٹرائل کلاس لیں</p>
+      <div class="section-divider"></div>
+    </div>
+
+    <p class="contact-desc">
+      Ready to begin? Contact us on WhatsApp and we'll schedule your <strong>100% Free Trial Class</strong> within 24 hours. No commitments, no pressure.
+    </p>
+    <p class="contact-desc-urdu urdu">
+      واٹس ایپ پر رابطہ کریں اور ۲۴ گھنٹوں میں آپ کی مفت ٹرائل کلاس طے کریں گے۔
+    </p>
+
+    <div class="contact-buttons">
+      <a href="https://wa.me/923001234567?text=السلام%20علیکم%20%7C%20I%20want%20to%20enroll%20in%20Madni%20Online%20Academy" class="btn-whatsapp" target="_blank" rel="noopener">
+        <span class="wa-icon">💬</span>
+        Contact on WhatsApp
+        <span style="font-family:'Amiri',serif;font-size:15px;">واٹس ایپ پر رابطہ</span>
+      </a>
+    </div>
+
+    <div style="margin-top:32px; display:flex; gap:24px; justify-content:center; flex-wrap:wrap; font-size:13px; color:var(--text-light);">
+      <span>📱 Available: 9 AM – 10 PM PKT</span>
+      <span>🌍 International Students Welcome</span>
+      <span>🎁 First Class is Free</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">📖</div>
+        <div class="nav-logo-text">
+          <span>Madni Online Academy</span>
+          <span style="color:var(--gold);">مدنی آن لائن اکیڈمی</span>
+        </div>
+      </a>
+      <p>Spreading Quranic education online since 2018. Our mission is to make learning Quran accessible to every Muslim around the world, from the comfort of their home.</p>
+      <p style="font-family:'Amiri',serif;direction:rtl;font-size:15px;margin-top:10px;color:rgba(255,255,255,0.5);">
+        ہر مسلمان کے گھر تک قرآنی تعلیم پہنچانا ہمارا مشن ہے۔
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Our Courses</h4>
+      <ul>
+        <li><a href="#courses">📖 Nazra Quran</a></li>
+        <li><a href="#courses">🏆 Hifz Quran</a></li>
+        <li><a href="#courses">🤲 Namaz Masail</a></li>
+        <li><a href="#contact">🎁 Free Trial Class</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>کورسز</h4>
+      <ul class="urdu-list">
+        <li><a href="#courses">ناظرہ قرآن</a></li>
+        <li><a href="#courses">حفظ قرآن</a></li>
+        <li><a href="#courses">نماز مسائل</a></li>
+        <li><a href="#contact">مفت ٹرائل</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div>© 2024 Madni Online Academy. All rights reserved.</div>
+    <div>
+      Made with ❤️ for the Ummah &nbsp;|&nbsp;
+      <span style="font-family:'Amiri',serif;">امت کے لیے بنایا گیا</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ FLOATING WHATSAPP ══════════ -->
+<div class="wa-float">
+  <div class="wa-tooltip">💬 Contact on WhatsApp — واٹس ایپ</div>
+  <a class="wa-btn" href="https://wa.me/923001234567?text=السلام%20علیکم%20%7C%20I%20want%20to%20enroll%20in%20Madni%20Online%20Academy" target="_blank" rel="noopener" aria-label="Contact on WhatsApp">
+    💬
+  </a>
+</div>
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Scroll reveal animation
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(reveals).indexOf(entry.target) % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY + 100;
+    sections.forEach(sec => {
+      if (y >= sec.offsetTop && y < sec.offsetTop + sec.offsetHeight) {
+        document.querySelectorAll('.nav-links a').forEach(a => {
+          a.style.color = '';
+          if (a.getAttribute('href') === '#' + sec.id) {
+            a.style.color = 'var(--emerald)';
+          }
+        });
+      }
+    });
+  });
+</script>
+</body>
+</html>
